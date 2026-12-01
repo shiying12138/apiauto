@@ -1,0 +1,13 @@
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 当前用户-无效token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer fake_invalid_token"}
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 401
+time   : 4.8 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:40 [INFO] 断言通过

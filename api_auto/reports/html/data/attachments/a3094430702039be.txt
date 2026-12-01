@@ -1,0 +1,16 @@
+status : 200
+time   : 5.8 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "permissions": [
+      "user:read",
+      "user:write"
+    ]
+  }
+}

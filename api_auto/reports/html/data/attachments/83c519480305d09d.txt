@@ -1,0 +1,11 @@
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "status": "UP",
+    "uptime_s": 13939.3
+  }
+}

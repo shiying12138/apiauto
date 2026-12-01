@@ -1,0 +1,30 @@
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 请求回显-GET带query与自定义头 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/echo
+params : {"a": 1, "b": 2}
+headers: {"X-My-Header": "hello"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "GET",
+    "path": "/api/echo",
+    "query": {
+      "a": "1",
+      "b": "2"
+    },
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "X-My-Header": "hello"
+    },
+    "client": "127.0.0.1"
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过

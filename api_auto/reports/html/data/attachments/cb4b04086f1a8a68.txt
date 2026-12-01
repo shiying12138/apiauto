@@ -1,0 +1,17 @@
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 请求统计-返回计数 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/stats
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "total_requests": 185,
+    "users": 45,
+    "active_tokens": 55
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过

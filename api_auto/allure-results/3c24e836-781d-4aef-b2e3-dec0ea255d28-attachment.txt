@@ -1,0 +1,23 @@
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "GET",
+    "path": "/api/echo",
+    "query": {
+      "a": "1",
+      "b": "2"
+    },
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "X-My-Header": "hello"
+    },
+    "client": "127.0.0.1"
+  }
+}

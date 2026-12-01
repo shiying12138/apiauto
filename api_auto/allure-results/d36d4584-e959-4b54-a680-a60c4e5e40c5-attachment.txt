@@ -1,0 +1,22 @@
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 表单提交-urlencoded ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/form
+headers: {"Content-Type": "application/x-www-form-urlencoded"}
+data   : username=zhangsan&age=28
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "content_type": "application/x-www-form-urlencoded",
+    "fields": {
+      "username": "zhangsan",
+      "age": "28"
+    },
+    "raw_length": 24
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过

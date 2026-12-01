@@ -1,0 +1,2 @@
+POST http://127.0.0.1:9090/api/users
+json   : {"name": "无名用户"}

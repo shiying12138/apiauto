@@ -1,0 +1,2 @@
+PUT http://127.0.0.1:9090/api/users/51
+json   : {"name": "改过的名字", "age": 31}

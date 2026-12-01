@@ -1,0 +1,2625 @@
+2026-12-01 18:55:00 [INFO] 被测服务已在运行: http://127.0.0.1:9090
+2026-12-01 18:55:00 [INFO] 会话 run_id=33affb78
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 登录-成功获取token ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "123456"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 3.9 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "09d38fdb443c436cbb3ba834fcd70e53",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}
+2026-12-01 18:55:00 [INFO] 提取变量: {"auth_token": "09d38fdb443c436cbb3ba834fcd70e53"}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 登录-密码错误 ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "wrongpwd"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 401
+time   : 3.5 ms
+body   :
+{
+  "code": 10002,
+  "message": "用户名或密码错误"
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 登录-空请求体 ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 400
+time   : 3.1 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不能为空"
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 登录-请求体不是合法JSON ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+headers: {"Content-Type": "application/json"}
+data   : not-a-json
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 400
+time   : 3.8 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不是合法 JSON"
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 当前用户-无token ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 401
+time   : 4.4 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 当前用户-无效token ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer fake_invalid_token"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 401
+time   : 3.5 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 当前用户-有效token ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer 09d38fdb443c436cbb3ba834fcd70e53"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "permissions": [
+      "user:read",
+      "user:write"
+    ]
+  }
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 登出-成功 ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/logout
+headers: {"Authorization": "Bearer 09d38fdb443c436cbb3ba834fcd70e53"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 4.9 ms
+body   :
+{
+  "code": 0,
+  "message": "已登出"
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "123456"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 4.5 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "c4aef5ad82d0467f98761276e5586e0d",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer c4aef5ad82d0467f98761276e5586e0d"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "permissions": [
+      "user:read",
+      "user:write"
+    ]
+  }
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/logout
+headers: {"Authorization": "Bearer c4aef5ad82d0467f98761276e5586e0d"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "已登出"
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer c4aef5ad82d0467f98761276e5586e0d"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 401
+time   : 4.6 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "flow_71db99", "department": "测试部"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 201
+time   : 4.0 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 46,
+    "username": "flow_71db99",
+    "name": "",
+    "age": 0,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:00+08:00"
+  }
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/search
+params : {"q": "flow_71db99"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 6.7 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "keyword": "flow_71db99",
+    "total": 1,
+    "items": [
+      {
+        "id": 46,
+        "username": "flow_71db99",
+        "name": "",
+        "age": 0,
+        "department": "测试部",
+        "email": "",
+        "active": true,
+        "created_at": "2026-12-01T18:55:00+08:00"
+      }
+    ]
+  }
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "department": "测试部"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 4.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 10,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 11,
+        "username": "user011",
+        "name": "孙悦11",
+        "age": 45,
+        "department": "测试部",
+        "email": "user011@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:04:00+08:00"
+      },
+      {
+        "id": 12,
+        "username": "user012",
+        "name": "马超12",
+        "age": 30,
+        "department": "测试部",
+        "email": "user012@example.com",
+        "active": true,
+        "created_at": "2026-11-06T10:22:00+08:00"
+      },
+      {
+        "id": 13,
+        "username": "user013",
+        "name": "周杰13",
+        "age": 30,
+        "department": "测试部",
+        "email": "user013@example.com",
+        "active": false,
+        "created_at": "2026-11-25T10:25:00+08:00"
+      },
+      {
+        "id": 18,
+        "username": "user018",
+        "name": "吴磊18",
+        "age": 42,
+        "department": "测试部",
+        "email": "user018@example.com",
+        "active": true,
+        "created_at": "2026-11-17T10:47:00+08:00"
+      },
+      {
+        "id": 21,
+        "username": "user021",
+        "name": "胡军21",
+        "age": 28,
+        "department": "测试部",
+        "email": "user021@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:31:00+08:00"
+      },
+      {
+        "id": 24,
+        "username": "user024",
+        "name": "王芳24",
+        "age": 24,
+        "department": "测试部",
+        "email": "user024@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:48:00+08:00"
+      },
+      {
+        "id": 38,
+        "username": "user038",
+        "name": "马超38",
+        "age": 
+2026-12-01 18:55:00 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/46
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 204
+time   : 4.9 ms
+body   :
+
+2026-12-01 18:55:00 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "sub_8d7920"}
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 201
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 47,
+    "username": "sub_8d7920",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:00+08:00"
+  }
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/47
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 5.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 47,
+    "username": "sub_8d7920",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:00+08:00"
+  }
+}
+2026-12-01 18:55:00 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/47
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 204
+time   : 3.4 ms
+body   :
+
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 健康检查-服务存活 ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/health
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 11.1 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "status": "UP",
+    "uptime_s": 13898.7
+  }
+}
+2026-12-01 18:55:00 [INFO] 断言通过
+2026-12-01 18:55:00 [INFO] ========== 执行用例: 接口索引-首页返回接口清单 ==========
+2026-12-01 18:55:00 [INFO] 发送请求:
+GET http://127.0.0.1:9090/
+2026-12-01 18:55:00 [INFO] 收到响应:
+status : 200
+time   : 4.5 ms
+body   :
+{
+  "name": "练习用 REST API",
+  "version": "1.0",
+  "docs": "见同目录 API文档.md",
+  "endpoints": [
+    "GET  /api/users?page=1&size=10&keyword=&department=",
+    "GET  /api/users/{id}",
+    "POST /api/users",
+    "PUT  /api/users/{id}",
+    "DELETE /api/users/{id}",
+    "POST /api/login",
+    "GET  /api/profile   (需 Bearer token)",
+    "GET  /api/delay?ms=500",
+    "GET  /api/status/{code}",
+    "ANY  /api/echo",
+    "POST /api/form",
+    "GET  /api/stats",
+    "GET  /health"
+  ]
+}
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 延迟接口-正常100ms ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/delay
+params : {"ms": 100}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 110.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "delayed_ms": 100
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 延迟接口-ms非整数 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/delay
+params : {"ms": "abc"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 4.3 ms
+body   :
+{
+  "code": 400,
+  "message": "ms 必须为整数"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 延迟接口-ms超范围 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/delay
+params : {"ms": 99999}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 4.5 ms
+body   :
+{
+  "code": 400,
+  "message": "ms 取值范围 0~30000"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 任意状态码-返回500 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/status/500
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 500
+time   : 3.7 ms
+body   :
+{
+  "code": 500,
+  "message": "forced status 500"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 任意状态码-返回201 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/status/201
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 201
+time   : 3.1 ms
+body   :
+{
+  "code": 201,
+  "message": "forced status 201"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 任意状态码-超范围999 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/status/999
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 7.9 ms
+body   :
+{
+  "code": 400,
+  "message": "状态码取值范围 100~599"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 请求回显-GET带query与自定义头 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/echo
+params : {"a": 1, "b": 2}
+headers: {"X-My-Header": "hello"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 3.6 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "GET",
+    "path": "/api/echo",
+    "query": {
+      "a": "1",
+      "b": "2"
+    },
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "X-My-Header": "hello"
+    },
+    "client": "127.0.0.1"
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 请求回显-POST带json ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/echo
+json   : {"x": 1, "y": 2}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "POST",
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Content-Length": "16",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "Content-Type": "application/json"
+    },
+    "json": {
+      "x": 1,
+      "y": 2
+    }
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 表单提交-urlencoded ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/form
+headers: {"Content-Type": "application/x-www-form-urlencoded"}
+data   : username=zhangsan&age=28
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 3.1 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "content_type": "application/x-www-form-urlencoded",
+    "fields": {
+      "username": "zhangsan",
+      "age": "28"
+    },
+    "raw_length": 24
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 关键词搜索-匹配user ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/search
+params : {"q": "user"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 4.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "keyword": "user",
+    "total": 45,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "department": "研发部",
+        "emai
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 请求统计-返回计数 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/stats
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 3.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "total_requests": 124,
+    "users": 45,
+    "active_tokens": 49
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户列表-默认分页 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 3.5 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 10,
+    "total": 45,
+    "total_pages": 5,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "dep
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户列表-指定分页page1_size2 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 2}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 42.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 2,
+    "total": 45,
+    "total_pages": 23,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      }
+    ]
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户列表-size超范围被钳制为100 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 999}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 4.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 45,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "de
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户列表-按部门过滤测试部 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "department": "测试部"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 6.0 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 9,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 11,
+        "username": "user011",
+        "name": "孙悦11",
+        "age": 45,
+        "department": "测试部",
+        "email": "user011@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:04:00+08:00"
+      },
+      {
+        "id": 12,
+        "username": "user012",
+        "name": "马超12",
+        "age": 30,
+        "department": "测试部",
+        "email": "user012@example.com",
+        "active": true,
+        "created_at": "2026-11-06T10:22:00+08:00"
+      },
+      {
+        "id": 13,
+        "username": "user013",
+        "name": "周杰13",
+        "age": 30,
+        "department": "测试部",
+        "email": "user013@example.com",
+        "active": false,
+        "created_at": "2026-11-25T10:25:00+08:00"
+      },
+      {
+        "id": 18,
+        "username": "user018",
+        "name": "吴磊18",
+        "age": 42,
+        "department": "测试部",
+        "email": "user018@example.com",
+        "active": true,
+        "created_at": "2026-11-17T10:47:00+08:00"
+      },
+      {
+        "id": 21,
+        "username": "user021",
+        "name": "胡军21",
+        "age": 28,
+        "department": "测试部",
+        "email": "user021@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:31:00+08:00"
+      },
+      {
+        "id": 24,
+        "username": "user024",
+        "name": "王芳24",
+        "age": 24,
+        "department": "测试部",
+        "email": "user024@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:48:00+08:00"
+      },
+      {
+        "id": 38,
+        "username": "user038",
+        "name": "马超38",
+        "age": 4
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户列表-按关键词模糊匹配user ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "keyword": "user"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 3.8 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 45,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "de
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户列表-page非整数 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": "abc"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 4.9 ms
+body   :
+{
+  "code": 400,
+  "message": "page/size 必须为整数"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户详情-存在id1 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/1
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "user001",
+    "name": "郭涛1",
+    "age": 35,
+    "department": "产品部",
+    "email": "user001@example.com",
+    "active": true,
+    "created_at": "2026-11-07T10:08:00+08:00"
+  }
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户详情-不存在id99999 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/99999
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 404
+time   : 5.0 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 用户详情-id非数字 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/abc
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 6.9 ms
+body   :
+{
+  "code": 400,
+  "message": "用户 id 必须为数字"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 创建用户-缺少username ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"name": "无名用户"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 4.9 ms
+body   :
+{
+  "code": 40001,
+  "message": "username 为必填项"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 创建用户-username重复 ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "user001"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 409
+time   : 3.7 ms
+body   :
+{
+  "code": 40901,
+  "message": "username 已存在"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 创建用户-请求体不是合法JSON ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+headers: {"Content-Type": "application/json"}
+data   : {this is not json
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 400
+time   : 7.8 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不是合法 JSON"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 更新用户-不存在的id ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+PUT http://127.0.0.1:9090/api/users/99999
+json   : {"name": "改不了"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 404
+time   : 5.2 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] ========== 执行用例: 删除用户-不存在的id ==========
+2026-12-01 18:55:01 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/99999
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 404
+time   : 3.5 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:01 [INFO] 断言通过
+2026-12-01 18:55:01 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "life_fa8fcb1a", "name": "测试员", "age": 30, "department": "测试部"}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 201
+time   : 3.9 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 48,
+    "username": "life_fa8fcb1a",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:01+08:00"
+  }
+}
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/48
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 4.7 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 48,
+    "username": "life_fa8fcb1a",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:01+08:00"
+  }
+}
+2026-12-01 18:55:01 [INFO] 发送请求:
+PUT http://127.0.0.1:9090/api/users/48
+json   : {"name": "改过的名字", "age": 31}
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 200
+time   : 4.1 ms
+body   :
+{
+  "code": 0,
+  "message": "更新成功",
+  "data": {
+    "id": 48,
+    "username": "life_fa8fcb1a",
+    "name": "改过的名字",
+    "age": 31,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:01+08:00"
+  }
+}
+2026-12-01 18:55:01 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/48
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 204
+time   : 3.5 ms
+body   :
+
+2026-12-01 18:55:01 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/48
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 404
+time   : 3.6 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:01 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/48
+2026-12-01 18:55:01 [INFO] 收到响应:
+status : 404
+time   : 4.5 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:40 [INFO] 被测服务已在运行: http://127.0.0.1:9090
+2026-12-01 18:55:40 [INFO] 会话 run_id=4efaf498
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 登录-成功获取token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "123456"}
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 200
+time   : 5.3 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "41274ab1a20f42d2bf4f32809c4598f1",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}
+2026-12-01 18:55:40 [INFO] 提取变量: {"auth_token": "41274ab1a20f42d2bf4f32809c4598f1"}
+2026-12-01 18:55:40 [INFO] 断言通过
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 登录-密码错误 ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "wrongpwd"}
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 401
+time   : 4.1 ms
+body   :
+{
+  "code": 10002,
+  "message": "用户名或密码错误"
+}
+2026-12-01 18:55:40 [INFO] 断言通过
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 登录-空请求体 ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {}
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 400
+time   : 5.6 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不能为空"
+}
+2026-12-01 18:55:40 [INFO] 断言通过
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 登录-请求体不是合法JSON ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+headers: {"Content-Type": "application/json"}
+data   : not-a-json
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 400
+time   : 4.0 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不是合法 JSON"
+}
+2026-12-01 18:55:40 [INFO] 断言通过
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 当前用户-无token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 401
+time   : 5.5 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:40 [INFO] 断言通过
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 当前用户-无效token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer fake_invalid_token"}
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 401
+time   : 4.8 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:40 [INFO] 断言通过
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 当前用户-有效token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer 41274ab1a20f42d2bf4f32809c4598f1"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 5.8 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "permissions": [
+      "user:read",
+      "user:write"
+    ]
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 登出-成功 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/logout
+headers: {"Authorization": "Bearer 41274ab1a20f42d2bf4f32809c4598f1"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 5.8 ms
+body   :
+{
+  "code": 0,
+  "message": "已登出"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "123456"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "2fc3a24f815b48729623fd71a7c71d8e",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer 2fc3a24f815b48729623fd71a7c71d8e"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.5 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "permissions": [
+      "user:read",
+      "user:write"
+    ]
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/logout
+headers: {"Authorization": "Bearer 2fc3a24f815b48729623fd71a7c71d8e"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "已登出"
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer 2fc3a24f815b48729623fd71a7c71d8e"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 401
+time   : 4.2 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "flow_c8c518", "department": "测试部"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 201
+time   : 5.6 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 49,
+    "username": "flow_c8c518",
+    "name": "",
+    "age": 0,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/search
+params : {"q": "flow_c8c518"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 5.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "keyword": "flow_c8c518",
+    "total": 1,
+    "items": [
+      {
+        "id": 49,
+        "username": "flow_c8c518",
+        "name": "",
+        "age": 0,
+        "department": "测试部",
+        "email": "",
+        "active": true,
+        "created_at": "2026-12-01T18:55:41+08:00"
+      }
+    ]
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "department": "测试部"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.7 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 10,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 11,
+        "username": "user011",
+        "name": "孙悦11",
+        "age": 45,
+        "department": "测试部",
+        "email": "user011@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:04:00+08:00"
+      },
+      {
+        "id": 12,
+        "username": "user012",
+        "name": "马超12",
+        "age": 30,
+        "department": "测试部",
+        "email": "user012@example.com",
+        "active": true,
+        "created_at": "2026-11-06T10:22:00+08:00"
+      },
+      {
+        "id": 13,
+        "username": "user013",
+        "name": "周杰13",
+        "age": 30,
+        "department": "测试部",
+        "email": "user013@example.com",
+        "active": false,
+        "created_at": "2026-11-25T10:25:00+08:00"
+      },
+      {
+        "id": 18,
+        "username": "user018",
+        "name": "吴磊18",
+        "age": 42,
+        "department": "测试部",
+        "email": "user018@example.com",
+        "active": true,
+        "created_at": "2026-11-17T10:47:00+08:00"
+      },
+      {
+        "id": 21,
+        "username": "user021",
+        "name": "胡军21",
+        "age": 28,
+        "department": "测试部",
+        "email": "user021@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:31:00+08:00"
+      },
+      {
+        "id": 24,
+        "username": "user024",
+        "name": "王芳24",
+        "age": 24,
+        "department": "测试部",
+        "email": "user024@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:48:00+08:00"
+      },
+      {
+        "id": 38,
+        "username": "user038",
+        "name": "马超38",
+        "age": 
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/49
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 204
+time   : 5.2 ms
+body   :
+
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "sub_62999c"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 201
+time   : 4.6 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 50,
+    "username": "sub_62999c",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/50
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 10.5 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 50,
+    "username": "sub_62999c",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/50
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 204
+time   : 4.2 ms
+body   :
+
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 健康检查-服务存活 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/health
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "status": "UP",
+    "uptime_s": 13939.3
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 接口索引-首页返回接口清单 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.4 ms
+body   :
+{
+  "name": "练习用 REST API",
+  "version": "1.0",
+  "docs": "见同目录 API文档.md",
+  "endpoints": [
+    "GET  /api/users?page=1&size=10&keyword=&department=",
+    "GET  /api/users/{id}",
+    "POST /api/users",
+    "PUT  /api/users/{id}",
+    "DELETE /api/users/{id}",
+    "POST /api/login",
+    "GET  /api/profile   (需 Bearer token)",
+    "GET  /api/delay?ms=500",
+    "GET  /api/status/{code}",
+    "ANY  /api/echo",
+    "POST /api/form",
+    "GET  /api/stats",
+    "GET  /health"
+  ]
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 延迟接口-正常100ms ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/delay
+params : {"ms": 100}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 104.6 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "delayed_ms": 100
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 延迟接口-ms非整数 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/delay
+params : {"ms": "abc"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 3.8 ms
+body   :
+{
+  "code": 400,
+  "message": "ms 必须为整数"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 延迟接口-ms超范围 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/delay
+params : {"ms": 99999}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 5.5 ms
+body   :
+{
+  "code": 400,
+  "message": "ms 取值范围 0~30000"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 任意状态码-返回500 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/status/500
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 500
+time   : 4.7 ms
+body   :
+{
+  "code": 500,
+  "message": "forced status 500"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 任意状态码-返回201 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/status/201
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 201
+time   : 5.0 ms
+body   :
+{
+  "code": 201,
+  "message": "forced status 201"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 任意状态码-超范围999 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/status/999
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 4.3 ms
+body   :
+{
+  "code": 400,
+  "message": "状态码取值范围 100~599"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 请求回显-GET带query与自定义头 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/echo
+params : {"a": 1, "b": 2}
+headers: {"X-My-Header": "hello"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "GET",
+    "path": "/api/echo",
+    "query": {
+      "a": "1",
+      "b": "2"
+    },
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "X-My-Header": "hello"
+    },
+    "client": "127.0.0.1"
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 请求回显-POST带json ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/echo
+json   : {"x": 1, "y": 2}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "POST",
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Content-Length": "16",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "Content-Type": "application/json"
+    },
+    "json": {
+      "x": 1,
+      "y": 2
+    }
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 表单提交-urlencoded ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/form
+headers: {"Content-Type": "application/x-www-form-urlencoded"}
+data   : username=zhangsan&age=28
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "content_type": "application/x-www-form-urlencoded",
+    "fields": {
+      "username": "zhangsan",
+      "age": "28"
+    },
+    "raw_length": 24
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 关键词搜索-匹配user ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/search
+params : {"q": "user"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "keyword": "user",
+    "total": 45,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "department": "研发部",
+        "emai
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 请求统计-返回计数 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/stats
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "total_requests": 185,
+    "users": 45,
+    "active_tokens": 55
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户列表-默认分页 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 10,
+    "total": 45,
+    "total_pages": 5,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "dep
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户列表-指定分页page1_size2 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 2}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 2,
+    "total": 45,
+    "total_pages": 23,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      }
+    ]
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户列表-size超范围被钳制为100 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 999}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 45,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "de
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户列表-按部门过滤测试部 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "department": "测试部"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 9,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 11,
+        "username": "user011",
+        "name": "孙悦11",
+        "age": 45,
+        "department": "测试部",
+        "email": "user011@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:04:00+08:00"
+      },
+      {
+        "id": 12,
+        "username": "user012",
+        "name": "马超12",
+        "age": 30,
+        "department": "测试部",
+        "email": "user012@example.com",
+        "active": true,
+        "created_at": "2026-11-06T10:22:00+08:00"
+      },
+      {
+        "id": 13,
+        "username": "user013",
+        "name": "周杰13",
+        "age": 30,
+        "department": "测试部",
+        "email": "user013@example.com",
+        "active": false,
+        "created_at": "2026-11-25T10:25:00+08:00"
+      },
+      {
+        "id": 18,
+        "username": "user018",
+        "name": "吴磊18",
+        "age": 42,
+        "department": "测试部",
+        "email": "user018@example.com",
+        "active": true,
+        "created_at": "2026-11-17T10:47:00+08:00"
+      },
+      {
+        "id": 21,
+        "username": "user021",
+        "name": "胡军21",
+        "age": 28,
+        "department": "测试部",
+        "email": "user021@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:31:00+08:00"
+      },
+      {
+        "id": 24,
+        "username": "user024",
+        "name": "王芳24",
+        "age": 24,
+        "department": "测试部",
+        "email": "user024@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:48:00+08:00"
+      },
+      {
+        "id": 38,
+        "username": "user038",
+        "name": "马超38",
+        "age": 4
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户列表-按关键词模糊匹配user ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "keyword": "user"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.0 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 45,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "de
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户列表-page非整数 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": "abc"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 3.7 ms
+body   :
+{
+  "code": 400,
+  "message": "page/size 必须为整数"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户详情-存在id1 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/1
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 3.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "user001",
+    "name": "郭涛1",
+    "age": 35,
+    "department": "产品部",
+    "email": "user001@example.com",
+    "active": true,
+    "created_at": "2026-11-07T10:08:00+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户详情-不存在id99999 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/99999
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 404
+time   : 3.2 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 用户详情-id非数字 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/abc
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 5.0 ms
+body   :
+{
+  "code": 400,
+  "message": "用户 id 必须为数字"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 创建用户-缺少username ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"name": "无名用户"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 3.6 ms
+body   :
+{
+  "code": 40001,
+  "message": "username 为必填项"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 创建用户-username重复 ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "user001"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 409
+time   : 3.8 ms
+body   :
+{
+  "code": 40901,
+  "message": "username 已存在"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 创建用户-请求体不是合法JSON ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+headers: {"Content-Type": "application/json"}
+data   : {this is not json
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 400
+time   : 4.0 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不是合法 JSON"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 更新用户-不存在的id ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+PUT http://127.0.0.1:9090/api/users/99999
+json   : {"name": "改不了"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 404
+time   : 3.5 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] ========== 执行用例: 删除用户-不存在的id ==========
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/99999
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 404
+time   : 3.9 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:41 [INFO] 断言通过
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "life_eeabb6a3", "name": "测试员", "age": 30, "department": "测试部"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 201
+time   : 3.5 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/51
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+PUT http://127.0.0.1:9090/api/users/51
+json   : {"name": "改过的名字", "age": 31}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 2.8 ms
+body   :
+{
+  "code": 0,
+  "message": "更新成功",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "改过的名字",
+    "age": 31,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/51
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 204
+time   : 2.8 ms
+body   :
+
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/51
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 404
+time   : 2.7 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/51
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 404
+time   : 2.9 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}

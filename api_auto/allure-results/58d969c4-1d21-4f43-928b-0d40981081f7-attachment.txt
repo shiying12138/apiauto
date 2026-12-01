@@ -1,0 +1,89 @@
+INFO     api_auto:http_client.py:76 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "life_eeabb6a3", "name": "测试员", "age": 30, "department": "测试部"}
+INFO     api_auto:http_client.py:94 收到响应:
+status : 201
+time   : 3.5 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+INFO     api_auto:http_client.py:76 发送请求:
+GET http://127.0.0.1:9090/api/users/51
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+INFO     api_auto:http_client.py:76 发送请求:
+PUT http://127.0.0.1:9090/api/users/51
+json   : {"name": "改过的名字", "age": 31}
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 2.8 ms
+body   :
+{
+  "code": 0,
+  "message": "更新成功",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "改过的名字",
+    "age": 31,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+INFO     api_auto:http_client.py:76 发送请求:
+DELETE http://127.0.0.1:9090/api/users/51
+INFO     api_auto:http_client.py:94 收到响应:
+status : 204
+time   : 2.8 ms
+body   :
+
+INFO     api_auto:http_client.py:76 发送请求:
+GET http://127.0.0.1:9090/api/users/51
+INFO     api_auto:http_client.py:94 收到响应:
+status : 404
+time   : 2.7 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}
+INFO     api_auto:http_client.py:76 发送请求:
+DELETE http://127.0.0.1:9090/api/users/51
+INFO     api_auto:http_client.py:94 收到响应:
+status : 404
+time   : 2.9 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}

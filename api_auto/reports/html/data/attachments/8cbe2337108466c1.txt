@@ -1,0 +1,7 @@
+status : 404
+time   : 3.2 ms
+body   :
+{
+  "code": 40401,
+  "message": "用户不存在"
+}

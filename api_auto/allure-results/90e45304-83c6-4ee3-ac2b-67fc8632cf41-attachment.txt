@@ -1,0 +1,13 @@
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 创建用户-缺少username ==========
+INFO     api_auto:http_client.py:76 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"name": "无名用户"}
+INFO     api_auto:http_client.py:94 收到响应:
+status : 400
+time   : 3.6 ms
+body   :
+{
+  "code": 40001,
+  "message": "username 为必填项"
+}
+INFO     api_auto:assert_util.py:119 断言通过

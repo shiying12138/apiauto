@@ -1,0 +1,20 @@
+# 环境配置：切换环境只改 default_env
+default_env: dev
+
+dev:
+  base_url: http://127.0.0.1:9090
+  timeout: 15
+  verify: false
+  # 登录账号（仅 /api/profile、/api/logout 需要鉴权）
+  username: admin
+  password: "123456"
+  # 被测服务脚本路径：测试启动时若服务未运行，会自动拉起
+  server_script: /Users/shiyingshiying/jmeter/practice-api/server.py
+
+test:
+  base_url: http://127.0.0.1:9091
+  timeout: 15
+  verify: false
+  username: admin
+  password: "123456"
+  server_script: /Users/shiyingshiying/jmeter/practice-api/server.py

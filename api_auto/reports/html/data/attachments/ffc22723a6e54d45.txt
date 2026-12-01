@@ -1,0 +1,12 @@
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 当前用户-无token ==========
+INFO     api_auto:http_client.py:76 发送请求:
+GET http://127.0.0.1:9090/api/profile
+INFO     api_auto:http_client.py:94 收到响应:
+status : 401
+time   : 5.5 ms
+body   :
+{
+  "code": 10001,
+  "message": "未登录或 token 无效"
+}
+INFO     api_auto:assert_util.py:119 断言通过

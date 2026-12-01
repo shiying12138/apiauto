@@ -1,0 +1,22 @@
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 表单提交-urlencoded ==========
+INFO     api_auto:http_client.py:76 发送请求:
+POST http://127.0.0.1:9090/api/form
+headers: {"Content-Type": "application/x-www-form-urlencoded"}
+data   : username=zhangsan&age=28
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "content_type": "application/x-www-form-urlencoded",
+    "fields": {
+      "username": "zhangsan",
+      "age": "28"
+    },
+    "raw_length": 24
+  }
+}
+INFO     api_auto:assert_util.py:119 断言通过

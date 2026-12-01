@@ -1,0 +1,25 @@
+# 健康检查 / 接口索引
+- case_name: 健康检查-服务存活
+  description: GET /health 返回 status=UP
+  method: GET
+  url: /health
+  expect:
+    status_code: 200
+    code: 0
+    message: success
+    path_equals:
+      data.status: UP
+    path_exists:
+      - data.uptime_s
+
+- case_name: 接口索引-首页返回接口清单
+  description: GET / 直接返回 {name, endpoints}（注意此接口无标准 code/data 信封）
+  method: GET
+  url: /
+  expect:
+    status_code: 200
+    path_exists:
+      - endpoints
+      - name
+    path_type:
+      endpoints: list

@@ -1,0 +1,17 @@
+status : 201
+time   : 5.6 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 49,
+    "username": "flow_c8c518",
+    "name": "",
+    "age": 0,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}

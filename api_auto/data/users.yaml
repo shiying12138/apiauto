@@ -1,0 +1,156 @@
+# 用户模块：列表 / 详情 / 创建 / 更新 / 删除 的单接口用例（含异常分支）
+# 注：创建成功后的全生命周期串联放在 test_users.py 的 Python 用例中，避免数据依赖。
+
+- case_name: 用户列表-默认分页
+  method: GET
+  url: /api/users
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.page: 1
+      data.size: 10
+    path_type:
+      data.items: list
+      data.total: int
+      data.total_pages: int
+
+- case_name: 用户列表-指定分页page1_size2
+  method: GET
+  url: /api/users
+  params:
+    page: 1
+    size: 2
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.page: 1
+      data.size: 2
+    path_length:
+      data.items: 2
+
+- case_name: 用户列表-size超范围被钳制为100
+  method: GET
+  url: /api/users
+  params:
+    page: 1
+    size: 999
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.size: 100
+
+- case_name: 用户列表-按部门过滤测试部
+  method: GET
+  url: /api/users
+  params:
+    page: 1
+    size: 100
+    department: 测试部
+  expect:
+    status_code: 200
+    code: 0
+    path_each_equals:
+      data.items:
+        department: 测试部
+
+- case_name: 用户列表-按关键词模糊匹配user
+  method: GET
+  url: /api/users
+  params:
+    page: 1
+    size: 100
+    keyword: user
+  expect:
+    status_code: 200
+    code: 0
+    path_each_contains:
+      data.items:
+        username: user
+
+- case_name: 用户列表-page非整数
+  method: GET
+  url: /api/users
+  params:
+    page: abc
+  expect:
+    status_code: 400
+    message_contains: 整数
+
+- case_name: 用户详情-存在id1
+  method: GET
+  url: /api/users/1
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.id: 1
+      data.username: user001
+    path_exists:
+      - data.name
+      - data.created_at
+
+- case_name: 用户详情-不存在id99999
+  method: GET
+  url: /api/users/99999
+  expect:
+    status_code: 404
+    code: 40401
+    message: 用户不存在
+
+- case_name: 用户详情-id非数字
+  method: GET
+  url: /api/users/abc
+  expect:
+    status_code: 400
+    message_contains: 数字
+
+- case_name: 创建用户-缺少username
+  method: POST
+  url: /api/users
+  json:
+    name: 无名用户
+  expect:
+    status_code: 400
+    code: 40001
+    message_contains: username
+
+- case_name: 创建用户-username重复
+  method: POST
+  url: /api/users
+  json:
+    username: user001
+  expect:
+    status_code: 409
+    code: 40901
+    message: username 已存在
+
+- case_name: 创建用户-请求体不是合法JSON
+  method: POST
+  url: /api/users
+  headers:
+    Content-Type: application/json
+  data: "{this is not json"
+  expect:
+    status_code: 400
+    message_contains: 合法 JSON
+
+- case_name: 更新用户-不存在的id
+  method: PUT
+  url: /api/users/99999
+  json:
+    name: 改不了
+  expect:
+    status_code: 404
+    code: 40401
+    message: 用户不存在
+
+- case_name: 删除用户-不存在的id
+  method: DELETE
+  url: /api/users/99999
+  expect:
+    status_code: 404
+    code: 40401
+    message: 用户不存在

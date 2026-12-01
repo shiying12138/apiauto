@@ -1,0 +1,2 @@
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "life_eeabb6a3", "name": "测试员", "age": 30, "department": "测试部"}

@@ -1,0 +1,14 @@
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 登录-请求体不是合法JSON ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+headers: {"Content-Type": "application/json"}
+data   : not-a-json
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 400
+time   : 4.0 ms
+body   :
+{
+  "code": 400,
+  "message": "请求体不是合法 JSON"
+}
+2026-12-01 18:55:40 [INFO] 断言通过

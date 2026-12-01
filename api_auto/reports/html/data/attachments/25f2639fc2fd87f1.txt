@@ -1,0 +1,12 @@
+status : 200
+time   : 5.3 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "41274ab1a20f42d2bf4f32809c4598f1",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}

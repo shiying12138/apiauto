@@ -1,0 +1,12 @@
+status : 200
+time   : 3.4 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "total_requests": 185,
+    "users": 45,
+    "active_tokens": 55
+  }
+}

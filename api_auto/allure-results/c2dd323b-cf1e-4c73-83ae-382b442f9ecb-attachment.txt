@@ -1,0 +1,93 @@
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 用户列表-按部门过滤测试部 ==========
+INFO     api_auto:http_client.py:76 发送请求:
+GET http://127.0.0.1:9090/api/users
+params : {"page": 1, "size": 100, "department": "测试部"}
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 100,
+    "total": 9,
+    "total_pages": 1,
+    "items": [
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 11,
+        "username": "user011",
+        "name": "孙悦11",
+        "age": 45,
+        "department": "测试部",
+        "email": "user011@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:04:00+08:00"
+      },
+      {
+        "id": 12,
+        "username": "user012",
+        "name": "马超12",
+        "age": 30,
+        "department": "测试部",
+        "email": "user012@example.com",
+        "active": true,
+        "created_at": "2026-11-06T10:22:00+08:00"
+      },
+      {
+        "id": 13,
+        "username": "user013",
+        "name": "周杰13",
+        "age": 30,
+        "department": "测试部",
+        "email": "user013@example.com",
+        "active": false,
+        "created_at": "2026-11-25T10:25:00+08:00"
+      },
+      {
+        "id": 18,
+        "username": "user018",
+        "name": "吴磊18",
+        "age": 42,
+        "department": "测试部",
+        "email": "user018@example.com",
+        "active": true,
+        "created_at": "2026-11-17T10:47:00+08:00"
+      },
+      {
+        "id": 21,
+        "username": "user021",
+        "name": "胡军21",
+        "age": 28,
+        "department": "测试部",
+        "email": "user021@example.com",
+        "active": false,
+        "created_at": "2026-11-19T10:31:00+08:00"
+      },
+      {
+        "id": 24,
+        "username": "user024",
+        "name": "王芳24",
+        "age": 24,
+        "department": "测试部",
+        "email": "user024@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:48:00+08:00"
+      },
+      {
+        "id": 38,
+        "username": "user038",
+        "name": "马超38",
+        "age": 4
+INFO     api_auto:assert_util.py:119 断言通过

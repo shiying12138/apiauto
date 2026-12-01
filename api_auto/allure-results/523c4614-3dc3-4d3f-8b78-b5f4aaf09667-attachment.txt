@@ -1,0 +1,2 @@
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer 2fc3a24f815b48729623fd71a7c71d8e"}

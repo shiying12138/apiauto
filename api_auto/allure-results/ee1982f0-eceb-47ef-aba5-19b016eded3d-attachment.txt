@@ -1,0 +1,17 @@
+status : 201
+time   : 3.5 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 51,
+    "username": "life_eeabb6a3",
+    "name": "测试员",
+    "age": 30,
+    "department": "测试部",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}

@@ -1,0 +1,93 @@
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 用户列表-默认分页 ==========
+INFO     api_auto:http_client.py:76 发送请求:
+GET http://127.0.0.1:9090/api/users
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "page": 1,
+    "size": 10,
+    "total": 45,
+    "total_pages": 5,
+    "items": [
+      {
+        "id": 1,
+        "username": "user001",
+        "name": "郭涛1",
+        "age": 35,
+        "department": "产品部",
+        "email": "user001@example.com",
+        "active": true,
+        "created_at": "2026-11-07T10:08:00+08:00"
+      },
+      {
+        "id": 2,
+        "username": "user002",
+        "name": "赵敏2",
+        "age": 37,
+        "department": "研发部",
+        "email": "user002@example.com",
+        "active": true,
+        "created_at": "2026-11-16T10:38:00+08:00"
+      },
+      {
+        "id": 3,
+        "username": "user003",
+        "name": "赵敏3",
+        "age": 44,
+        "department": "运维部",
+        "email": "user003@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:39:00+08:00"
+      },
+      {
+        "id": 4,
+        "username": "user004",
+        "name": "李娜4",
+        "age": 35,
+        "department": "设计部",
+        "email": "user004@example.com",
+        "active": true,
+        "created_at": "2026-11-02T10:25:00+08:00"
+      },
+      {
+        "id": 5,
+        "username": "user005",
+        "name": "马超5",
+        "age": 23,
+        "department": "测试部",
+        "email": "user005@example.com",
+        "active": false,
+        "created_at": "2026-11-15T10:49:00+08:00"
+      },
+      {
+        "id": 6,
+        "username": "user006",
+        "name": "陈静6",
+        "age": 25,
+        "department": "运维部",
+        "email": "user006@example.com",
+        "active": false,
+        "created_at": "2026-11-14T10:37:00+08:00"
+      },
+      {
+        "id": 7,
+        "username": "user007",
+        "name": "周杰7",
+        "age": 27,
+        "department": "设计部",
+        "email": "user007@example.com",
+        "active": false,
+        "created_at": "2026-11-18T10:01:00+08:00"
+      },
+      {
+        "id": 8,
+        "username": "user008",
+        "name": "张伟8",
+        "age": 33,
+        "dep
+INFO     api_auto:assert_util.py:119 断言通过

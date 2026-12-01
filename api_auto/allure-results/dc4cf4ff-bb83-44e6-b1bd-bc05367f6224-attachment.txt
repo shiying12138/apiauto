@@ -1,0 +1,23 @@
+status : 200
+time   : 4.4 ms
+body   :
+{
+  "name": "练习用 REST API",
+  "version": "1.0",
+  "docs": "见同目录 API文档.md",
+  "endpoints": [
+    "GET  /api/users?page=1&size=10&keyword=&department=",
+    "GET  /api/users/{id}",
+    "POST /api/users",
+    "PUT  /api/users/{id}",
+    "DELETE /api/users/{id}",
+    "POST /api/login",
+    "GET  /api/profile   (需 Bearer token)",
+    "GET  /api/delay?ms=500",
+    "GET  /api/status/{code}",
+    "ANY  /api/echo",
+    "POST /api/form",
+    "GET  /api/stats",
+    "GET  /health"
+  ]
+}

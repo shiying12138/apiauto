@@ -1,0 +1,17 @@
+status : 201
+time   : 4.6 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 50,
+    "username": "sub_62999c",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}

@@ -1,0 +1,15 @@
+status : 200
+time   : 3.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "content_type": "application/x-www-form-urlencoded",
+    "fields": {
+      "username": "zhangsan",
+      "age": "28"
+    },
+    "raw_length": 24
+  }
+}

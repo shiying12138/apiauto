@@ -1,0 +1,7 @@
+status : 500
+time   : 4.7 ms
+body   :
+{
+  "code": 500,
+  "message": "forced status 500"
+}

@@ -1,0 +1,22 @@
+status : 200
+time   : 4.3 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "POST",
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Content-Length": "16",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "Content-Type": "application/json"
+    },
+    "json": {
+      "x": 1,
+      "y": 2
+    }
+  }
+}

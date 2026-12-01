@@ -1,0 +1,7 @@
+status : 409
+time   : 3.8 ms
+body   :
+{
+  "code": 40901,
+  "message": "username 已存在"
+}

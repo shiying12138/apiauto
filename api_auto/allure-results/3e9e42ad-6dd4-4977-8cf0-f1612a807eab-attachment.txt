@@ -1,0 +1,7 @@
+status : 400
+time   : 5.0 ms
+body   :
+{
+  "code": 400,
+  "message": "用户 id 必须为数字"
+}

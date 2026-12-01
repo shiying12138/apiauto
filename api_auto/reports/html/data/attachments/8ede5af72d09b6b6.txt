@@ -1,0 +1,2 @@
+POST http://127.0.0.1:9090/api/echo
+json   : {"x": 1, "y": 2}

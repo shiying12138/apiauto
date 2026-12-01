@@ -1,0 +1,124 @@
+# 其他接口：延迟 / 任意状态码 / 回显 / 表单 / 搜索 / 统计
+
+- case_name: 延迟接口-正常100ms
+  method: GET
+  url: /api/delay
+  params:
+    ms: 100
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.delayed_ms: 100
+
+- case_name: 延迟接口-ms非整数
+  method: GET
+  url: /api/delay
+  params:
+    ms: abc
+  expect:
+    status_code: 400
+    message_contains: 整数
+
+- case_name: 延迟接口-ms超范围
+  method: GET
+  url: /api/delay
+  params:
+    ms: 99999
+  expect:
+    status_code: 400
+    message_contains: 范围
+
+- case_name: 任意状态码-返回500
+  method: GET
+  url: /api/status/500
+  expect:
+    status_code: 500
+    code: 500
+    message: forced status 500
+
+- case_name: 任意状态码-返回201
+  method: GET
+  url: /api/status/201
+  expect:
+    status_code: 201
+    code: 201
+
+- case_name: 任意状态码-超范围999
+  method: GET
+  url: /api/status/999
+  expect:
+    status_code: 400
+    message_contains: 范围
+
+- case_name: 请求回显-GET带query与自定义头
+  method: GET
+  url: /api/echo
+  params:
+    a: 1
+    b: 2
+  headers:
+    X-My-Header: hello
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.method: GET
+      data.query.a: "1"
+      data.query.b: "2"
+    path_exists:
+      - data.headers
+
+- case_name: 请求回显-POST带json
+  method: POST
+  url: /api/echo
+  json:
+    x: 1
+    y: 2
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.method: POST
+      data.json.x: 1
+      data.json.y: 2
+
+- case_name: 表单提交-urlencoded
+  method: POST
+  url: /api/form
+  headers:
+    Content-Type: application/x-www-form-urlencoded
+  data: username=zhangsan&age=28
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.fields.username: zhangsan
+      data.fields.age: "28"
+    path_contains:
+      data.content_type: application/x-www-form-urlencoded
+
+- case_name: 关键词搜索-匹配user
+  method: GET
+  url: /api/search
+  params:
+    q: user
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.keyword: user
+    path_type:
+      data.items: list
+      data.total: int
+
+- case_name: 请求统计-返回计数
+  method: GET
+  url: /api/stats
+  expect:
+    status_code: 200
+    code: 0
+    path_type:
+      data.total_requests: int
+      data.users: int
+      data.active_tokens: int

@@ -1,0 +1,48 @@
+2026-12-01 18:55:41 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/users
+json   : {"username": "sub_62999c"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 201
+time   : 4.6 ms
+body   :
+{
+  "code": 0,
+  "message": "创建成功",
+  "data": {
+    "id": 50,
+    "username": "sub_62999c",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/users/50
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 10.5 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 50,
+    "username": "sub_62999c",
+    "name": "",
+    "age": 0,
+    "department": "",
+    "email": "",
+    "active": true,
+    "created_at": "2026-12-01T18:55:41+08:00"
+  }
+}
+2026-12-01 18:55:41 [INFO] 发送请求:
+DELETE http://127.0.0.1:9090/api/users/50
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 204
+time   : 4.2 ms
+body   :
+

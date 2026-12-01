@@ -1,0 +1,22 @@
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 当前用户-有效token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+GET http://127.0.0.1:9090/api/profile
+headers: {"Authorization": "Bearer 41274ab1a20f42d2bf4f32809c4598f1"}
+2026-12-01 18:55:41 [INFO] 收到响应:
+status : 200
+time   : 5.8 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "permissions": [
+      "user:read",
+      "user:write"
+    ]
+  }
+}
+2026-12-01 18:55:41 [INFO] 断言通过

@@ -1,0 +1,7 @@
+status : 400
+time   : 3.6 ms
+body   :
+{
+  "code": 40001,
+  "message": "username 为必填项"
+}

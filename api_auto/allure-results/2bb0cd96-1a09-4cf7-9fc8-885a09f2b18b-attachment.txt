@@ -1,0 +1,21 @@
+INFO     api_auto:conftest.py:30 被测服务已在运行: http://127.0.0.1:9090
+INFO     api_auto:conftest.py:71 会话 run_id=4efaf498
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 登录-成功获取token ==========
+INFO     api_auto:http_client.py:76 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "123456"}
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 5.3 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "41274ab1a20f42d2bf4f32809c4598f1",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}
+INFO     api_auto:case_runner.py:49 提取变量: {"auth_token": "41274ab1a20f42d2bf4f32809c4598f1"}
+INFO     api_auto:assert_util.py:119 断言通过

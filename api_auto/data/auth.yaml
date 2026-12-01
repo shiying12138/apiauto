@@ -1,0 +1,89 @@
+# 鉴权模块：登录 / 当前用户 / 登出（单接口用例）
+# 说明：login 成功用例会把 token 提取到全局上下文，供后续 auth:true 的用例自动携带。
+
+- case_name: 登录-成功获取token
+  method: POST
+  url: /api/login
+  json:
+    username: ${username}
+    password: ${password}
+  extract:
+    auth_token: data.token
+  expect:
+    status_code: 200
+    code: 0
+    message: 登录成功
+    path_equals:
+      data.token_type: Bearer
+      data.expires_in: 3600
+    path_exists:
+      - data.token
+
+- case_name: 登录-密码错误
+  method: POST
+  url: /api/login
+  json:
+    username: admin
+    password: wrongpwd
+  expect:
+    status_code: 401
+    code: 10002
+    message: 用户名或密码错误
+
+- case_name: 登录-空请求体
+  method: POST
+  url: /api/login
+  json: {}
+  expect:
+    status_code: 400
+    message_contains: 不能为空
+
+- case_name: 登录-请求体不是合法JSON
+  method: POST
+  url: /api/login
+  headers:
+    Content-Type: application/json
+  data: "not-a-json"
+  expect:
+    status_code: 400
+    message_contains: 合法 JSON
+
+- case_name: 当前用户-无token
+  method: GET
+  url: /api/profile
+  expect:
+    status_code: 401
+    code: 10001
+    message: 未登录或 token 无效
+
+- case_name: 当前用户-无效token
+  method: GET
+  url: /api/profile
+  headers:
+    Authorization: Bearer fake_invalid_token
+  expect:
+    status_code: 401
+    code: 10001
+    message: 未登录或 token 无效
+
+- case_name: 当前用户-有效token
+  method: GET
+  url: /api/profile
+  auth: true
+  expect:
+    status_code: 200
+    code: 0
+    path_equals:
+      data.id: 1
+      data.username: admin
+      data.role: ADMIN
+    path_type:
+      data.permissions: list
+
+- case_name: 登出-成功
+  method: DELETE
+  url: /api/logout
+  auth: true
+  expect:
+    status_code: 200
+    code: 0

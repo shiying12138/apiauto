@@ -1,0 +1,21 @@
+2026-12-01 18:55:40 [INFO] 被测服务已在运行: http://127.0.0.1:9090
+2026-12-01 18:55:40 [INFO] 会话 run_id=4efaf498
+2026-12-01 18:55:40 [INFO] ========== 执行用例: 登录-成功获取token ==========
+2026-12-01 18:55:40 [INFO] 发送请求:
+POST http://127.0.0.1:9090/api/login
+json   : {"username": "admin", "password": "123456"}
+2026-12-01 18:55:40 [INFO] 收到响应:
+status : 200
+time   : 5.3 ms
+body   :
+{
+  "code": 0,
+  "message": "登录成功",
+  "data": {
+    "token": "41274ab1a20f42d2bf4f32809c4598f1",
+    "token_type": "Bearer",
+    "expires_in": 3600
+  }
+}
+2026-12-01 18:55:40 [INFO] 提取变量: {"auth_token": "41274ab1a20f42d2bf4f32809c4598f1"}
+2026-12-01 18:55:40 [INFO] 断言通过

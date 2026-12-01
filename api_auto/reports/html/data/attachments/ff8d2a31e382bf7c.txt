@@ -1,0 +1,23 @@
+status : 200
+time   : 5.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "keyword": "flow_c8c518",
+    "total": 1,
+    "items": [
+      {
+        "id": 49,
+        "username": "flow_c8c518",
+        "name": "",
+        "age": 0,
+        "department": "测试部",
+        "email": "",
+        "active": true,
+        "created_at": "2026-12-01T18:55:41+08:00"
+      }
+    ]
+  }
+}

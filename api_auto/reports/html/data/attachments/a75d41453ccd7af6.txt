@@ -1,0 +1,30 @@
+INFO     api_auto:case_runner.py:34 ========== 执行用例: 请求回显-GET带query与自定义头 ==========
+INFO     api_auto:http_client.py:76 发送请求:
+GET http://127.0.0.1:9090/api/echo
+params : {"a": 1, "b": 2}
+headers: {"X-My-Header": "hello"}
+INFO     api_auto:http_client.py:94 收到响应:
+status : 200
+time   : 4.2 ms
+body   :
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "method": "GET",
+    "path": "/api/echo",
+    "query": {
+      "a": "1",
+      "b": "2"
+    },
+    "headers": {
+      "Host": "127.0.0.1:9090",
+      "User-Agent": "python-requests/2.34.2",
+      "Accept": "*/*",
+      "Accept-Encoding": "gzip, deflate",
+      "X-My-Header": "hello"
+    },
+    "client": "127.0.0.1"
+  }
+}
+INFO     api_auto:assert_util.py:119 断言通过
