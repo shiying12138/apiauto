@@ -2,6 +2,9 @@ import requests
 import pytest
 from requestUtils.requestUtils import RequestUtils
 from common.read_testdata import read_testdata
+import allure
+import logging
+logger=logging.getLogger(__name__)
 
 
 
@@ -29,6 +32,7 @@ class TestApi():
         assert res_json['code']==0
         assert res_json['message']=='登录成功'
         assert res_json['data']['token']!=''
+        logger.info(f'登录成功，token为：{res_json["data"]["token"]}')
 
 
     # def test_profile(self,token):
